@@ -195,6 +195,16 @@ def convertir_distancia_km_m():
     metros = kilometros * 1000
     print(f"La distancia en metros es: {metros}")
 
+def convertir_distancia_millas_km():
+    millas = solicitar_float("Ingrese la distancia en millas: ")
+    kilometros = millas * 1.60934
+    print(f"La distancia en kilómetros es: {kilometros}")
+
+def convertir_distancia_km_millas():
+    kilometros = solicitar_float("Ingrese la distancia en kilómetros: ")
+    millas = kilometros / 1.60934
+    print(f"La distancia en millas es: {millas}")
+
 
 def convertir_peso_kg_lb():
     kilogramos = solicitar_float("Ingrese el peso en kilogramos: ")
@@ -240,13 +250,21 @@ while True:
                 print("\nSeleccione la conversión de distancia:")
                 print("1. Metros a Kilómetros")
                 print("2. Kilómetros a Metros")
-                opcion_distancia = solicitar_entero("Ingrese el número de la conversión: ", 1, 2)
+                print("3. Millas a Kilómetros")
+                print("4. Kilómetros a Millas")
+                opcion_distancia = solicitar_entero("Ingrese el número de la conversión: ", 1, 4)
                 match opcion_distancia:
                     case 1:
                         convertir_distancia_m_km()
                         break
                     case 2:
                         convertir_distancia_km_m()
+                        break
+                    case 3:
+                        convertir_distancia_millas_km()
+                        break
+                    case 4:
+                        convertir_distancia_km_millas()
                         break
 
         case 3:
